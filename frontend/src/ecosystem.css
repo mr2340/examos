@@ -1,0 +1,205 @@
+/* ECOSYSTEM DESIGN SYSTEM - GHDcodes Redesign */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Colors - Premium Dark Mode & Purple Brand */
+  --eco-bg: #0a0a0a;
+  --eco-bg-surface: #121214;
+  --eco-bg-elevated: #1a1a1f;
+  
+  --eco-primary: #7c3aed; /* Vibrant Purple */
+  --eco-primary-hover: #8b5cf6;
+  --eco-primary-glow: rgba(124, 58, 237, 0.4);
+  
+  --eco-secondary: #0ea5e9; /* Light blue accent */
+  --eco-accent: #f43f5e;    /* Rose accent */
+
+  --eco-text-primary: #f8fafc;
+  --eco-text-secondary: #94a3b8;
+  --eco-text-muted: #64748b;
+
+  --eco-border: rgba(255, 255, 255, 0.08);
+  --eco-border-hover: rgba(255, 255, 255, 0.15);
+
+  /* Typography */
+  --font-eco-heading: 'Outfit', sans-serif;
+  --font-eco-body: 'Inter', sans-serif;
+}
+
+/* Base Styles specific to Ecosystem pages */
+.eco-page {
+  background-color: var(--eco-bg);
+  color: var(--eco-text-primary);
+  font-family: var(--font-eco-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.eco-page h1, .eco-page h2, .eco-page h3, .eco-page h4 {
+  font-family: var(--font-eco-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.eco-page p {
+  color: var(--eco-text-secondary);
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--eco-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--eco-border-hover);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Containers */
+.eco-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eco-section {
+  padding: 100px 0;
+  position: relative;
+}
+
+/* Typography Utilities */
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Buttons */
+.eco-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: var(--font-eco-body);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.eco-btn-primary {
+  background: var(--eco-primary);
+  color: white;
+  border: 1px solid var(--eco-primary);
+  box-shadow: 0 4px 14px var(--eco-primary-glow);
+}
+
+.eco-btn-primary:hover {
+  background: var(--eco-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--eco-primary-glow);
+}
+
+.eco-btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--eco-text-primary);
+  border: 1px solid var(--eco-border);
+  backdrop-filter: blur(8px);
+}
+
+.eco-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--eco-border-hover);
+  transform: translateY(-2px);
+}
+
+.eco-btn-outline {
+  background: transparent;
+  color: var(--eco-primary);
+  border: 1px solid var(--eco-primary);
+}
+
+.eco-btn-outline:hover {
+  background: rgba(124, 58, 237, 0.1);
+}
+
+/* Badges */
+.eco-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: rgba(124, 58, 237, 0.15);
+  color: #c4b5fd;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  margin-bottom: 16px;
+}
+
+/* Grid Layouts */
+.eco-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.eco-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .eco-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .eco-section {
+    padding: 60px 0;
+  }
+}
+
+/* Animations */
+@keyframes ecoFadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eco-animate-up {
+  animation: ecoFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Background Gradients */
+.eco-glow-bg {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, rgba(10,10,10,0) 70%);
+  top: -200px;
+  right: -200px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}

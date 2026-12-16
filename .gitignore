@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+*.log
+backend/uploads/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+backend/config/prisma-client/
